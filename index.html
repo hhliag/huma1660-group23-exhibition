@@ -1,0 +1,1392 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>青藍與彩繪之間：明清御窯瓷器的紋飾與美學流變｜HUMA 1660 線上展覽</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600&family=Noto+Serif+TC:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #F7F4EE;
+      --surface: #FFFFFF;
+      --surface-soft: #F1ECE2;
+      --ink: #1E242B;
+      --ink-muted: #525B66;
+      --cobalt: #1D4B7A;
+      --cobalt-soft: #E8F0F7;
+      --cinnabar: #9B392E;
+      --cinnabar-soft: #F8EAE8;
+      --gold: #8D764C;
+      --border: #E2DACB;
+      --serif: "Noto Serif TC", "Songti TC", "STSong", "PMingLiU", Georgia, serif;
+      --sans: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--serif);
+      line-height: 1.9;
+      font-size: 17px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--cobalt), var(--cinnabar));
+      z-index: 200;
+      transition: width 0.08s linear;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Top Sticky Navigation */
+    .site-nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(247, 244, 238, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .nav-brand {
+      font-weight: 700;
+      font-size: 16px;
+      color: var(--cobalt);
+      text-decoration: none;
+      letter-spacing: 0.06em;
+    }
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-family: var(--sans);
+      font-size: 14px;
+    }
+    .nav-links a {
+      color: var(--ink-muted);
+      text-decoration: none;
+      padding: 4px 6px;
+      border-bottom: 2px solid transparent;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+    .nav-links a:hover, .nav-links a:focus {
+      color: var(--cobalt);
+      border-bottom-color: var(--cobalt);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 76px 0 56px;
+      text-align: center;
+      background: linear-gradient(180deg, #EFEAE0 0%, var(--bg) 100%);
+      border-bottom: 1px solid var(--border);
+    }
+    .hero-course {
+      font-family: var(--sans);
+      font-size: 13px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 14px;
+    }
+    .hero h1 {
+      font-size: clamp(28px, 4.4vw, 44px);
+      line-height: 1.35;
+      margin: 0 auto 12px;
+      max-width: 840px;
+      color: var(--ink);
+      letter-spacing: 0.04em;
+    }
+    .hero-subtitle {
+      font-size: 16px;
+      color: var(--ink-muted);
+      margin: 0 auto 16px;
+      max-width: 720px;
+      font-style: italic;
+    }
+    .hero-curators {
+      font-family: var(--sans);
+      font-size: 14.5px;
+      color: var(--ink);
+      margin: 0 auto 28px;
+      letter-spacing: 0.05em;
+    }
+    .hero-curators span {
+      color: var(--gold);
+      font-weight: 600;
+    }
+    .hero-divider {
+      width: 64px;
+      height: 2px;
+      background: var(--cobalt);
+      margin: 0 auto 30px;
+    }
+    .overview-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-top: 18px;
+    }
+    .overview-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 20px 16px;
+      text-decoration: none;
+      color: inherit;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
+    }
+    .overview-card:hover {
+      border-color: var(--cobalt);
+      box-shadow: 0 6px 20px rgba(29, 75, 122, 0.08);
+      transform: translateY(-2px);
+    }
+    .overview-num {
+      font-family: var(--sans);
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      color: var(--gold);
+      margin-bottom: 4px;
+    }
+    .overview-title {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--cobalt);
+      margin-bottom: 2px;
+    }
+    .overview-en {
+      font-family: var(--sans);
+      font-size: 12px;
+      color: var(--ink-muted);
+      margin-bottom: 10px;
+    }
+    .overview-era {
+      font-family: var(--sans);
+      font-size: 13px;
+      color: var(--cinnabar);
+      padding-top: 8px;
+      border-top: 1px solid var(--surface-soft);
+    }
+
+    /* Dynasty Timeline Bar */
+    .timeline-box {
+      margin-top: 32px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px 20px;
+      text-align: left;
+    }
+    .timeline-title {
+      font-family: var(--sans);
+      font-size: 12.5px;
+      letter-spacing: 0.12em;
+      color: var(--gold);
+      margin-bottom: 12px;
+      text-align: center;
+    }
+    .timeline-track {
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      gap: 8px;
+      position: relative;
+    }
+    .tl-node {
+      text-decoration: none;
+      color: inherit;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 8px 4px;
+      border-radius: 6px;
+      transition: background 0.15s ease;
+    }
+    .tl-node:hover {
+      background: var(--bg);
+    }
+    .tl-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      margin-bottom: 6px;
+    }
+    .tl-ming .tl-dot { background: var(--cobalt); }
+    .tl-qing .tl-dot { background: var(--cinnabar); }
+    .tl-era {
+      font-family: var(--sans);
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+    .tl-ming .tl-era { color: var(--cobalt); }
+    .tl-qing .tl-era { color: var(--cinnabar); }
+    .tl-name {
+      font-family: var(--sans);
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      line-height: 1.35;
+    }
+
+    /* Intro & Conclusion */
+    .editorial-section {
+      padding: 68px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .editorial-box {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+    .section-kicker {
+      font-family: var(--sans);
+      font-size: 13px;
+      letter-spacing: 0.16em;
+      color: var(--gold);
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    .editorial-box h2 {
+      font-size: 30px;
+      margin: 0 0 22px;
+      color: var(--ink);
+      letter-spacing: 0.05em;
+    }
+    .editorial-box h3 {
+      font-family: var(--sans);
+      font-size: 16px;
+      color: var(--cobalt);
+      margin: 24px 0 10px;
+    }
+    .editorial-box p {
+      margin: 0 0 18px;
+      text-align: justify;
+    }
+
+    /* Unit Sections */
+    .unit-section {
+      padding: 76px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .unit-section:nth-of-type(even) {
+      background: #F3EFE7;
+    }
+    .unit-header {
+      max-width: 820px;
+      margin: 0 auto 44px;
+      text-align: center;
+    }
+    .unit-label {
+      font-family: var(--sans);
+      font-size: 13px;
+      letter-spacing: 0.16em;
+      color: var(--gold);
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    .unit-title {
+      font-size: 34px;
+      margin: 0 0 18px;
+      color: var(--cobalt);
+      letter-spacing: 0.08em;
+    }
+    .unit-intro {
+      margin: 0;
+      color: var(--ink-muted);
+      text-align: justify;
+      background: var(--surface);
+      padding: 20px 26px;
+      border-left: 3px solid var(--cobalt);
+      border-radius: 0 6px 6px 0;
+    }
+
+    /* Exhibit Cards */
+    .exhibits-list {
+      display: flex;
+      flex-direction: column;
+      gap: 44px;
+    }
+    .exhibit-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 32px;
+      display: grid;
+      grid-template-columns: minmax(280px, 430px) 1fr;
+      gap: 36px;
+      align-items: start;
+      box-shadow: 0 4px 16px rgba(30, 36, 43, 0.04);
+    }
+    .exhibit-figure {
+      margin: 0;
+    }
+    .loupe-wrap {
+      position: relative;
+      background: #ECE7DD;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 12px;
+      overflow: hidden;
+    }
+    .img-zoom-btn {
+      display: block;
+      width: 100%;
+      padding: 0;
+      background: transparent;
+      border: none;
+      cursor: zoom-in;
+      text-align: center;
+    }
+    .img-zoom-btn img {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: 440px;
+      object-fit: contain;
+      margin: 0 auto;
+    }
+    .loupe-lens {
+      display: none;
+      position: absolute;
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      border: 2px solid rgba(255,255,255,0.92);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.35), inset 0 0 0 1px rgba(29,75,122,0.4);
+      pointer-events: none;
+      background-repeat: no-repeat;
+      z-index: 10;
+    }
+    .media-hint {
+      margin-top: 8px;
+      text-align: center;
+      font-family: var(--sans);
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+    .exhibit-figure figcaption {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 8px;
+      font-family: var(--sans);
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+    .exhibit-figure figcaption a {
+      color: var(--cobalt);
+      text-decoration: none;
+    }
+    .exhibit-figure figcaption a:hover {
+      text-decoration: underline;
+    }
+
+    .exhibit-kicker {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+      font-family: var(--sans);
+    }
+    .exhibit-num {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--gold);
+      letter-spacing: 0.08em;
+    }
+    .era-badge {
+      font-size: 12px;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-weight: 500;
+    }
+    .badge-ming {
+      background: var(--cobalt-soft);
+      color: var(--cobalt);
+    }
+    .badge-qing {
+      background: var(--cinnabar-soft);
+      color: var(--cinnabar);
+    }
+    .exhibit-title {
+      font-size: 24px;
+      margin: 0 0 18px;
+      line-height: 1.4;
+      color: var(--ink);
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px 18px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 14px 16px;
+      margin: 0 0 22px;
+      font-family: var(--sans);
+      font-size: 14px;
+    }
+    .meta-grid dt {
+      color: var(--ink-muted);
+      font-size: 12px;
+      margin-bottom: 2px;
+    }
+    .meta-grid dd {
+      margin: 0;
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    .text-block {
+      margin-bottom: 20px;
+    }
+    .text-block:last-child {
+      margin-bottom: 0;
+    }
+    .text-block h4 {
+      font-family: var(--sans);
+      font-size: 14px;
+      letter-spacing: 0.08em;
+      color: var(--cobalt);
+      margin: 0 0 8px;
+      border-bottom: 1px solid var(--surface-soft);
+      padding-bottom: 4px;
+    }
+    .text-block p {
+      margin: 0 0 14px;
+      text-align: justify;
+    }
+    .text-block p:last-child {
+      margin-bottom: 0;
+    }
+    .basic-info-block p {
+      font-size: 15.5px;
+      color: var(--ink-muted);
+    }
+    .fn-ref {
+      color: var(--cobalt);
+      text-decoration: none;
+      font-family: var(--sans);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 0 2px;
+    }
+    .fn-ref:hover {
+      text-decoration: underline;
+    }
+
+    /* Ming vs Qing Comparison Strip */
+    .compare-strip {
+      margin-top: 40px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 24px 28px;
+    }
+    .compare-header {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    .compare-kicker {
+      font-family: var(--sans);
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      color: var(--cinnabar);
+    }
+    .compare-header h4 {
+      margin: 4px 0 0;
+      font-size: 19px;
+      color: var(--ink);
+    }
+    .compare-grid {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 20px;
+      align-items: center;
+    }
+    .compare-item {
+      text-align: center;
+    }
+    .compare-item img {
+      width: 100%;
+      height: 220px;
+      object-fit: contain;
+      background: #ECE7DD;
+      border-radius: 6px;
+      padding: 8px;
+    }
+    .compare-caption {
+      margin-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      font-size: 14px;
+    }
+    .compare-caption span {
+      font-family: var(--sans);
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+    .compare-arrow {
+      font-size: 26px;
+      color: var(--gold);
+      font-family: var(--sans);
+    }
+
+    /* Footnotes, References & Team */
+    .fn-list, .ref-list {
+      padding-left: 22px;
+      font-family: var(--sans);
+      font-size: 14.5px;
+      line-height: 1.85;
+    }
+    .fn-list li, .ref-list li {
+      margin-bottom: 10px;
+      word-break: break-word;
+    }
+    .fn-list li:target {
+      background: var(--cobalt-soft);
+      padding: 4px 8px;
+      border-radius: 4px;
+    }
+    .ref-list a {
+      color: var(--cobalt);
+    }
+
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-top: 20px;
+    }
+    .team-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 18px;
+      font-family: var(--sans);
+    }
+    .team-name {
+      font-weight: 600;
+      font-size: 16px;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+    .team-role {
+      font-size: 13.5px;
+      color: var(--ink-muted);
+      line-height: 1.6;
+    }
+
+    .site-footer {
+      padding: 36px 0;
+      text-align: center;
+      font-family: var(--sans);
+      font-size: 13px;
+      color: var(--ink-muted);
+      background: #EFEAE0;
+    }
+
+    /* Lightbox */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: rgba(18, 22, 26, 0.92);
+      align-items: center;
+      justify-content: center;
+      padding: 28px;
+    }
+    .lightbox.open {
+      display: flex;
+    }
+    .lightbox-inner {
+      max-width: 92vw;
+      max-height: 90vh;
+      text-align: center;
+    }
+    .lightbox-inner img {
+      max-width: 90vw;
+      max-height: 78vh;
+      object-fit: contain;
+      border-radius: 4px;
+      background: #111;
+    }
+    .lightbox-caption {
+      color: #F2EFE9;
+      font-family: var(--sans);
+      font-size: 14px;
+      margin-top: 12px;
+    }
+    .lightbox-close {
+      position: fixed;
+      top: 18px;
+      right: 24px;
+      background: rgba(255,255,255,0.14);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.3);
+      border-radius: 6px;
+      padding: 6px 14px;
+      font-family: var(--sans);
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    @media (max-width: 960px) {
+      .overview-grid, .team-grid { grid-template-columns: repeat(2, 1fr); }
+      .timeline-track { grid-template-columns: repeat(4, 1fr); }
+      .exhibit-card { grid-template-columns: 1fr; padding: 22px; }
+      .compare-grid { grid-template-columns: 1fr; }
+      .compare-arrow { transform: rotate(90deg); }
+    }
+    @media (max-width: 560px) {
+      .overview-grid, .team-grid, .meta-grid, .timeline-track { grid-template-columns: repeat(2, 1fr); }
+      body { font-size: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress-bar" id="progressBar" aria-hidden="true"></div>
+
+  <nav class="site-nav" aria-label="展覽導覽">
+    <div class="nav-inner">
+      <a class="nav-brand" href="#top">青藍與彩繪之間</a>
+      <div class="nav-links">
+        <a href="#intro">展覽導言</a>
+        <a href="#unit1">單元一・纏枝</a>
+<a href="#unit2">單元二・異獸</a>
+<a href="#unit3">單元三・嬰戲</a>
+<a href="#unit4">單元四・花草</a>
+        <a href="#conclusion">結語</a>
+        <a href="#footnotes">註腳與參考資料</a>
+        <a href="#team">策展團隊</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero" id="top">
+    <div class="container">
+      <div class="hero-course">HUMA 1660 Introduction to Chinese Art (Fall 2026) · 第 23 組</div>
+      <h1>青藍與彩繪之間：明清御窯瓷器的紋飾與美學流變</h1>
+      <p class="hero-subtitle">Between Cobalt and Enamel: Decorative Motifs and Court Aesthetics on Ming and Qing Imperial Porcelain</p>
+      <p class="hero-curators"><span>策展團隊：</span>成梓唯 · 奚儷娮 · 湛皓然 · 李昊軒</p>
+      <div class="hero-divider"></div>
+      <div class="overview-grid">
+        
+      <a class="overview-card" href="#unit1">
+        <div class="overview-num">單元一</div>
+        <div class="overview-title">纏枝</div>
+        <div class="overview-en">Scrolling Vines</div>
+        <div class="overview-era">明永樂 → 清康熙</div>
+      </a>
+    
+      <a class="overview-card" href="#unit2">
+        <div class="overview-num">單元二</div>
+        <div class="overview-title">異獸</div>
+        <div class="overview-en">Mythical Beasts</div>
+        <div class="overview-era">明成化 → 清道光</div>
+      </a>
+    
+      <a class="overview-card" href="#unit3">
+        <div class="overview-num">單元三</div>
+        <div class="overview-title">嬰戲</div>
+        <div class="overview-en">Children at Play</div>
+        <div class="overview-era">明正德 → 清乾隆</div>
+      </a>
+    
+      <a class="overview-card" href="#unit4">
+        <div class="overview-num">單元四</div>
+        <div class="overview-title">花草</div>
+        <div class="overview-en">Flowers and Plants</div>
+        <div class="overview-era">明永樂 → 清雍正</div>
+      </a>
+    
+      </div>
+      <div class="timeline-box">
+        <div class="timeline-title">朝代脈絡導覽（點擊直達展品）· 藍點為明代青花 · 紅點為清代彩瓷</div>
+        <div class="timeline-track">
+          <a class="tl-node tl-ming" href="#exhibit1"><span class="tl-dot"></span><span class="tl-era">明永樂</span><span class="tl-name">青花纏枝蓮紋壓手杯</span></a>
+<a class="tl-node tl-ming" href="#exhibit7"><span class="tl-dot"></span><span class="tl-era">明永樂</span><span class="tl-name">青花折枝花果紋梅瓶</span></a>
+<a class="tl-node tl-ming" href="#exhibit3"><span class="tl-dot"></span><span class="tl-era">明成化</span><span class="tl-name">青花海水異獸紋高足碗</span></a>
+<a class="tl-node tl-ming" href="#exhibit5"><span class="tl-dot"></span><span class="tl-era">明正德</span><span class="tl-name">青花嬰戲紋碗</span></a>
+<a class="tl-node tl-qing" href="#exhibit2"><span class="tl-dot"></span><span class="tl-era">清康熙</span><span class="tl-name">藍地琺瑯彩纏枝牡丹紋碗</span></a>
+<a class="tl-node tl-qing" href="#exhibit8"><span class="tl-dot"></span><span class="tl-era">清雍正</span><span class="tl-name">粉彩過枝桃樹紋盤</span></a>
+<a class="tl-node tl-qing" href="#exhibit6"><span class="tl-dot"></span><span class="tl-era">清乾隆</span><span class="tl-name">粉彩嬰戲圖壯罐</span></a>
+<a class="tl-node tl-qing" href="#exhibit4"><span class="tl-dot"></span><span class="tl-era">清道光</span><span class="tl-name">青花礬紅彩海水異獸紋碗</span></a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="editorial-section" id="intro">
+      <div class="container">
+        <div class="editorial-box">
+          <div class="section-kicker">Curatorial Introduction</div>
+          <h2>展覽導言</h2>
+          <p>觀察明清御窯瓷器時，除了溫潤的釉色與端莊的器型比例，器壁上的紋飾往往最能吸引目光。纏枝、異獸、嬰戲與花草不只是表面裝飾，也反映景德鎮窯場如何順應器物弧度安排構圖，以及宮廷如何透過吉祥題材呈現秩序、禮制與文化祈願；在每一道筆觸與留白之間，都能看見製瓷工藝的突破與演進。</p>
+<p>本展精選北京故宮博物院藏八件明清景德鎮御窯瓷器，時間跨度涵蓋明代永樂、成化、正德至清代康熙、雍正、乾隆與道光七個朝代，分為「纏枝」、「異獸」、「嬰戲」與「花草」四個單元。各單元皆以明、清兩代各一件代表作品並列對照，讓觀眾在相同母題的直接比較中，看見中國宮廷瓷器如何由明代釉下青花崇尚的清雅留白與水墨筆意，逐步轉向清代琺瑯彩、粉彩與青花礬紅彩較為濃密、寫實而飽滿的彩繪效果。透過線條、色料、器型與空間布局的細部對照，本展邀請觀眾重新細讀這些經典器物，探索明清御窯如何在方寸瓷面之間，映照出兩個時代在工藝分工、視覺文化與宮廷審美取向上的深刻轉變。</p>
+        </div>
+      </div>
+    </section>
+
+    
+      <section class="unit-section" id="unit1">
+        <div class="container">
+          <header class="unit-header">
+            <div class="unit-label">單元一 · Scrolling Vines</div>
+            <h2 class="unit-title">纏枝</h2>
+            <p class="unit-intro">纏枝紋是中國傳統器物中最常見的骨架紋飾，以起伏連綿的藤蔓貫穿器身，並以蓮花、牡丹等花卉點綴。本單元選取明永樂與清康熙兩件景德鎮御窯瓷器，對比釉下青花與釉上琺瑯彩的構圖與筆法，呈現工匠如何順應器物弧度安排枝葉，並在流暢線條中寄託「生生不息」的寓意。</p>
+          </header>
+          <div class="exhibits-list">
+            
+          <article class="exhibit-card" id="exhibit1">
+            <div class="exhibit-media">
+              <figure class="exhibit-figure">
+                <div class="loupe-wrap">
+                  <button class="img-zoom-btn" type="button" data-src="images/exhibit_01_yongle_cup.png" data-caption="展品一：明永樂〈青花纏枝蓮紋壓手杯〉｜北京故宮博物院" aria-label="放大檢視明永樂〈青花纏枝蓮紋壓手杯〉">
+                    <img src="images/exhibit_01_yongle_cup.png" alt="明永樂〈青花纏枝蓮紋壓手杯〉" loading="lazy">
+                  </button>
+                  <div class="loupe-lens" aria-hidden="true"></div>
+                </div>
+                <div class="media-hint">移動游標可局部放大細看 · 點擊開啟全螢幕檢視</div>
+                <figcaption>
+                  <span>展品一｜北京故宮博物院藏</span>
+                  <a href="https://www.dpm.org.cn/collection/ceramic/227624.html" target="_blank" rel="noopener noreferrer">故宮官方藏品頁 ↗</a>
+                </figcaption>
+              </figure>
+            </div>
+            <div class="exhibit-content">
+              <div class="exhibit-kicker">
+                <span class="exhibit-num">展品一</span>
+                <span class="era-badge badge-ming">明永樂（1403–1424）</span>
+              </div>
+              <h3 class="exhibit-title">明永樂〈青花纏枝蓮紋壓手杯〉</h3>
+
+              <dl class="meta-grid">
+                <div><dt>窯口</dt><dd>景德鎮御窯</dd></div>
+                <div><dt>工藝媒材</dt><dd>釉下青花瓷</dd></div>
+                <div><dt>尺寸</dt><dd>高約 4.9 厘米、口徑 9.2 厘米、足徑 4 厘米</dd></div>
+                <div><dt>收藏機構</dt><dd>北京故宮博物院</dd></div>
+                
+              </dl>
+
+              <div class="text-block basic-info-block">
+                <h4>作品基本信息</h4>
+                <p>這件〈青花纏枝蓮紋壓手杯〉出產於明代永樂年間（1403–1424）的景德鎮御窯，高約 4.9 厘米、口徑 9.2 厘米、足徑 4 厘米。杯身以細膩的白瓷為底，使用釉下青花工藝燒製，現為北京故宮博物院藏品。</p>
+              </div>
+
+              <div class="text-block desc-block">
+                <h4>展品介紹</h4>
+                <p>在「纏枝」單元中，這件明永樂〈青花纏枝蓮紋壓手杯〉是極具代表性的作品。這件永樂壓手杯體量小巧，釉面圓潤潔白，口沿微撇而腹壁飽滿，整體收放比例比一般飲器更顯精巧，也更貼合掌心弧度。</p>
+<p>在杯身外壁，可以看到工匠先在瓷胎上以含鈷顏料描繪紋樣，再罩透明釉高溫一次燒成。構圖上，波浪起伏的藤蔓順著器壁弧面自然繞開，串起盛開的蓮花與舒展的葉片，線條流暢且節奏一致，在狹小的杯身上營造出疏密適中的空間感。由於永樂御窯採用自波斯進口的「蘇麻離青」鈷料作畫，此類鈷料含鐵量高，高溫燒造後青花發色濃豔深沉，顏料積聚處更自然浮現點狀鐵鏽斑與柔和暈散<sup><a class="fn-ref" href="#fn-1" title="查看註腳 1">[1]</a></sup>，配上細膩溫潤的白釉，使整組纏枝蓮紋帶有水墨畫般的濃淡與立體層次。</p>
+<p>這件器物最獨特之處在於「壓手杯」的造型設計。工匠精準掌握了杯口外撇的角度、腹壁弧度與足圈厚薄，使飲者端起茶杯時，重心恰好落於虎口之間，手感平穩稱手。連綿延續的「纏枝蓮」傳達出清雅與生生不息的祝願，貼合手型的設計則回應了宮廷日常飲茶的實用需求，實現了紋樣與造型的巧妙融合。</p>
+              </div>
+            </div>
+          </article>
+        
+          <article class="exhibit-card" id="exhibit2">
+            <div class="exhibit-media">
+              <figure class="exhibit-figure">
+                <div class="loupe-wrap">
+                  <button class="img-zoom-btn" type="button" data-src="images/exhibit_02_kangxi_bowl.png" data-caption="展品二：清康熙〈藍地琺瑯彩纏枝牡丹紋碗〉｜北京故宮博物院" aria-label="放大檢視清康熙〈藍地琺瑯彩纏枝牡丹紋碗〉">
+                    <img src="images/exhibit_02_kangxi_bowl.png" alt="清康熙〈藍地琺瑯彩纏枝牡丹紋碗〉" loading="lazy">
+                  </button>
+                  <div class="loupe-lens" aria-hidden="true"></div>
+                </div>
+                <div class="media-hint">移動游標可局部放大細看 · 點擊開啟全螢幕檢視</div>
+                <figcaption>
+                  <span>展品二｜北京故宮博物院藏</span>
+                  <a href="https://www.dpm.org.cn/collection/ceramic/226816.html" target="_blank" rel="noopener noreferrer">故宮官方藏品頁 ↗</a>
+                </figcaption>
+              </figure>
+            </div>
+            <div class="exhibit-content">
+              <div class="exhibit-kicker">
+                <span class="exhibit-num">展品二</span>
+                <span class="era-badge badge-qing">清康熙（1662–1722）</span>
+              </div>
+              <h3 class="exhibit-title">清康熙〈藍地琺瑯彩纏枝牡丹紋碗〉</h3>
+
+              <dl class="meta-grid">
+                <div><dt>窯口</dt><dd>景德鎮御窯燒胎、清宮造辦處畫琺瑯</dd></div>
+                <div><dt>工藝媒材</dt><dd>藍釉地釉上琺瑯彩瓷</dd></div>
+                <div><dt>尺寸</dt><dd>高約 6.5 厘米、口徑約 14.3 厘米、足徑約 5.7 厘米</dd></div>
+                <div><dt>收藏機構</dt><dd>北京故宮博物院</dd></div>
+                
+              </dl>
+
+              <div class="text-block basic-info-block">
+                <h4>作品基本信息</h4>
+                <p>這件〈藍地琺瑯彩纏枝牡丹紋碗〉出產於清代康熙年間（1662–1722），高約 6.5 厘米、口徑約 14.3 厘米、足徑約 5.7 厘米，現藏於北京故宮博物院。器身先高溫燒成深藍釉色，再以琺瑯彩繪飾並經低溫二次烘燒而成。</p>
+              </div>
+
+              <div class="text-block desc-block">
+                <h4>展品介紹</h4>
+                <p>緊接在明代青花壓手杯之後，這件清康熙〈藍地琺瑯彩纏枝牡丹紋碗〉展現出截然不同的宮廷氣息。相較於永樂壓手杯素雅清新的藍白基調，此碗改以濃豔華麗的「纏枝牡丹紋」為主角，令觀眾在直接對比中感受到強烈的視覺與時代轉變。</p>
+<p>從工藝來看，工匠先在景德鎮燒出均勻沉穩的深藍釉瓷胎作底，再送入清宮造辦處，以含金屬氧化物的外來琺瑯彩料在色地上細緻描繪花葉，最後入窯低溫二次烘燒而成<sup><a class="fn-ref" href="#fn-2" title="查看註腳 2">[2]</a></sup>。深邃光亮的藍釉宛如幕布，讓上方黃、粉、紅、綠等繽紛色彩格外醒目。由於琺瑯彩料質地厚實，燒成後在釉面上形成微微隆起的觸感與立體層次；盛開的牡丹花瓣層次分明，葉片卷曲自然，連綿纏繞的枝蔓將花朵緊密串聯於碗腹四周，在藍釉光澤襯托下顯得繁華奪目。</p>
+<p>在傳統文化寓意中，牡丹象徵雍容富貴，結合連綿不斷的纏枝結構，寄託了「富貴綿延」的美好祝願。康熙宮廷將外來傳入的琺瑯彩料與傳統花草母題相結合，不僅展現精湛的彩瓷技術，也反映清代宮廷偏愛繁複華麗與祥瑞氣息的審美取向。兩件展品並置觀看，清晰勾勒出纏枝紋從明代清雅內斂轉向清代富麗堂皇的演變。</p>
+              </div>
+            </div>
+          </article>
+        
+          </div>
+          
+      <div class="compare-strip" aria-label="纏枝明清對照">
+        <div class="compare-header">
+          <span class="compare-kicker">明清並置對照</span>
+          <h4>從明永樂到清康熙：纏枝紋的視覺流變</h4>
+        </div>
+        <div class="compare-grid">
+          <div class="compare-item">
+            <img src="images/exhibit_01_yongle_cup.png" alt="明永樂〈青花纏枝蓮紋壓手杯〉" loading="lazy">
+            <div class="compare-caption"><strong>明永樂〈青花纏枝蓮紋壓手杯〉</strong><span>釉下青花瓷</span></div>
+          </div>
+          <div class="compare-arrow" aria-hidden="true">→</div>
+          <div class="compare-item">
+            <img src="images/exhibit_02_kangxi_bowl.png" alt="清康熙〈藍地琺瑯彩纏枝牡丹紋碗〉" loading="lazy">
+            <div class="compare-caption"><strong>清康熙〈藍地琺瑯彩纏枝牡丹紋碗〉</strong><span>藍釉地釉上琺瑯彩瓷</span></div>
+          </div>
+        </div>
+      </div>
+    
+        </div>
+      </section>
+    
+      <section class="unit-section" id="unit2">
+        <div class="container">
+          <header class="unit-header">
+            <div class="unit-label">單元二 · Mythical Beasts</div>
+            <h2 class="unit-title">異獸</h2>
+            <p class="unit-intro">異獸紋是明清瓷器上極富想像力的祥瑞題材，常以騰躍於雲氣或波濤間的神獸寄託四海昇平、驅邪納福的祈願。本單元選取明成化與清道光兩件御窯瓷器，透過白地青花與青花礬紅彩的對比，呈現異獸紋從疏朗靈動走向濃烈繁密的風格演變。</p>
+          </header>
+          <div class="exhibits-list">
+            
+          <article class="exhibit-card" id="exhibit3">
+            <div class="exhibit-media">
+              <figure class="exhibit-figure">
+                <div class="loupe-wrap">
+                  <button class="img-zoom-btn" type="button" data-src="images/exhibit_03_chenghua_stembowl.png" data-caption="展品三：明成化〈青花海水異獸紋高足碗〉｜北京故宮博物院" aria-label="放大檢視明成化〈青花海水異獸紋高足碗〉">
+                    <img src="images/exhibit_03_chenghua_stembowl.png" alt="明成化〈青花海水異獸紋高足碗〉" loading="lazy">
+                  </button>
+                  <div class="loupe-lens" aria-hidden="true"></div>
+                </div>
+                <div class="media-hint">移動游標可局部放大細看 · 點擊開啟全螢幕檢視</div>
+                <figcaption>
+                  <span>展品三｜北京故宮博物院藏</span>
+                  <a href="https://digicol.dpm.org.cn/cultural/detail?id=459b1b5ad2544322a4e0f9eef25b7efe" target="_blank" rel="noopener noreferrer">故宮官方藏品頁 ↗</a>
+                </figcaption>
+              </figure>
+            </div>
+            <div class="exhibit-content">
+              <div class="exhibit-kicker">
+                <span class="exhibit-num">展品三</span>
+                <span class="era-badge badge-ming">明成化（1465–1487）</span>
+              </div>
+              <h3 class="exhibit-title">明成化〈青花海水異獸紋高足碗〉</h3>
+
+              <dl class="meta-grid">
+                <div><dt>窯口</dt><dd>景德鎮御窯</dd></div>
+                <div><dt>工藝媒材</dt><dd>釉下青花瓷</dd></div>
+                <div><dt>尺寸</dt><dd>館方數位庫未標示具體尺寸</dd></div>
+                <div><dt>收藏機構</dt><dd>北京故宮博物院</dd></div>
+                <div><dt>文物編號</dt><dd>故00144198</dd></div>
+              </dl>
+
+              <div class="text-block basic-info-block">
+                <h4>作品基本信息</h4>
+                <p>這件〈青花海水異獸紋高足碗〉燒造於明代成化年間（1465–1487）的景德鎮御窯，採用釉下青花工藝燒製，器呈撇口、深弧腹、中空高足造型，現藏於北京故宮博物院（文物號：故00144198）。</p>
+              </div>
+
+              <div class="text-block desc-block">
+                <h4>展品介紹</h4>
+                <p>在「異獸」單元中，這件明成化〈青花海水異獸紋高足碗〉展現了明代中期御窯青花輕盈雋秀的藝術風貌。器物造型比例修長勻稱，撇口深腹配以挺拔的中空圓柱形高足，潔白肥潤的釉面如脂似玉，為其上躍動的青花異獸提供了開闊清朗的視覺舞台。</p>
+<p>細看構圖，工匠並未以密不透風的波濤填滿器壁，而是在瑩潤的白地上留出大片空白，讓姿態矯健的青花異獸在點綴其間的朵雲與卷浪之間騰躍奔馳。神獸昂首揚尾、肩披飄逸火焰紋，筆觸細膩流暢，順應碗腹弧度自然舒展；口沿內外僅以簡潔的青花雙線收邊，修長的高足通體留白，只在足底環繞一周細窄的卷草波紋，上下呼應卻毫不繁瑣。工藝上，成化御窯改用國產「平等青」鈷料，發色柔和藍翠、清亮雅致，少了明初蘇麻離青的濃重鐵鏽斑<sup><a class="fn-ref" href="#fn-3" title="查看註腳 3">[3]</a></sup>，反而更添幾分淡雅秀逸的書畫韻味。</p>
+<p>高足碗兼顧宴飲手持與宮廷禮儀陳設之用，中空高足便於執握且重心穩固。成化朝承襲明初海獸題材並加以雅化，以疏朗留白與柔和青花詮釋祥瑞神獸，既寄託驅邪納福、四海安寧的祈願，也充分體現明代中期崇尚精緻清雅的宮廷審美。</p>
+              </div>
+            </div>
+          </article>
+        
+          <article class="exhibit-card" id="exhibit4">
+            <div class="exhibit-media">
+              <figure class="exhibit-figure">
+                <div class="loupe-wrap">
+                  <button class="img-zoom-btn" type="button" data-src="images/exhibit_04_daoguang_bowl.png" data-caption="展品四：清道光〈道光款青花礬紅彩海水異獸紋碗〉｜北京故宮博物院" aria-label="放大檢視清道光〈道光款青花礬紅彩海水異獸紋碗〉">
+                    <img src="images/exhibit_04_daoguang_bowl.png" alt="清道光〈道光款青花礬紅彩海水異獸紋碗〉" loading="lazy">
+                  </button>
+                  <div class="loupe-lens" aria-hidden="true"></div>
+                </div>
+                <div class="media-hint">移動游標可局部放大細看 · 點擊開啟全螢幕檢視</div>
+                <figcaption>
+                  <span>展品四｜北京故宮博物院藏</span>
+                  <a href="https://digicol.dpm.org.cn/cultural/detail?id=1f69a0aad25645c687125a1cb1aa83ee" target="_blank" rel="noopener noreferrer">故宮官方藏品頁 ↗</a>
+                </figcaption>
+              </figure>
+            </div>
+            <div class="exhibit-content">
+              <div class="exhibit-kicker">
+                <span class="exhibit-num">展品四</span>
+                <span class="era-badge badge-qing">清道光（1821–1850）</span>
+              </div>
+              <h3 class="exhibit-title">清道光〈道光款青花礬紅彩海水異獸紋碗〉</h3>
+
+              <dl class="meta-grid">
+                <div><dt>窯口</dt><dd>景德鎮御窯</dd></div>
+                <div><dt>工藝媒材</dt><dd>釉下青花加釉上礬紅彩瓷</dd></div>
+                <div><dt>尺寸</dt><dd>館方數位庫未標示具體尺寸</dd></div>
+                <div><dt>收藏機構</dt><dd>北京故宮博物院</dd></div>
+                <div><dt>文物編號</dt><dd>故00161743-1/108</dd></div>
+              </dl>
+
+              <div class="text-block basic-info-block">
+                <h4>作品基本信息</h4>
+                <p>這件〈道光款青花礬紅彩海水異獸紋碗〉燒造於清代道光年間（1821–1850）的景德鎮御窯，屬清宮成套御用瓷器之一。器呈敞口、弧腹、圈足，結合釉下青花與釉上礬紅彩工藝燒製，現藏於北京故宮博物院（文物號：故00161743-1/108）。</p>
+              </div>
+
+              <div class="text-block desc-block">
+                <h4>展品介紹</h4>
+                <p>與成化高足碗清朗留白的構圖截然不同，這件清道光〈道光款青花礬紅彩海水異獸紋碗〉以強烈鮮明的紅藍色彩對比與滿密構圖，為觀眾帶來震撼而熱烈的視覺張力。此碗屬清宮成套燒造的御用器皿，敞口弧腹配以規整圈足，器型端莊大方。</p>
+<p>此作採用「青花加礬紅彩」的複合工藝：工匠先在瓷胎上以釉下青花勾繪出各色海獸及口沿、圈足處的幾何回紋邊飾，罩透明釉高溫燒成；隨後再以低溫釉上礬紅彩細密描繪層疊翻湧的海水波濤，並巧妙留出白色浪花，最後二次入窯烘燒。畫面中，獅首神獸、翼龍與海中奇獸在鮮豔奪目的橘紅色巨浪間奔騰出沒，青花的冷調深藍與礬紅的熾熱朱紅相互激盪，上下整齊規矩的青花回紋則如畫框般牢牢鎖住洶湧波瀾，使繁密的畫面依然井然有序。</p>
+<p>值得注意的是，這種以礬紅海水襯托青花海獸的裝飾範式，實為清代御窯對明代宣德、成化官窯名品的追慕與再造<sup><a class="fn-ref" href="#fn-4" title="查看註腳 4">[4]</a></sup>。將兩件異獸器物並置觀看，我們既能看見「四海昇平」的吉祥母題跨越數百年的傳承，也能清晰體會明代御窯以留白取勝的靈秀意趣，如何在清代轉化為色彩濃烈、規整滿密的宮廷氣象。</p>
+              </div>
+            </div>
+          </article>
+        
+          </div>
+          
+      <div class="compare-strip" aria-label="異獸明清對照">
+        <div class="compare-header">
+          <span class="compare-kicker">明清並置對照</span>
+          <h4>從明成化到清道光：異獸紋的視覺流變</h4>
+        </div>
+        <div class="compare-grid">
+          <div class="compare-item">
+            <img src="images/exhibit_03_chenghua_stembowl.png" alt="明成化〈青花海水異獸紋高足碗〉" loading="lazy">
+            <div class="compare-caption"><strong>明成化〈青花海水異獸紋高足碗〉</strong><span>釉下青花瓷</span></div>
+          </div>
+          <div class="compare-arrow" aria-hidden="true">→</div>
+          <div class="compare-item">
+            <img src="images/exhibit_04_daoguang_bowl.png" alt="清道光〈道光款青花礬紅彩海水異獸紋碗〉" loading="lazy">
+            <div class="compare-caption"><strong>清道光〈道光款青花礬紅彩海水異獸紋碗〉</strong><span>釉下青花加釉上礬紅彩瓷</span></div>
+          </div>
+        </div>
+      </div>
+    
+        </div>
+      </section>
+    
+      <section class="unit-section" id="unit3">
+        <div class="container">
+          <header class="unit-header">
+            <div class="unit-label">單元三 · Children at Play</div>
+            <h2 class="unit-title">嬰戲</h2>
+            <p class="unit-intro">嬰戲紋是中國傳統瓷器上充滿生活氣息的吉祥紋飾，以天真活潑的孩童嬉戲為題材，寄託「多子多福、百子千孫」的祝願。本單元選取明正德與清乾隆兩件景德鎮御窯瓷器，透過青花與粉彩的對比，呈現嬰戲紋從清雅閒適走向繁複喜慶的審美歷程。</p>
+          </header>
+          <div class="exhibits-list">
+            
+          <article class="exhibit-card" id="exhibit5">
+            <div class="exhibit-media">
+              <figure class="exhibit-figure">
+                <div class="loupe-wrap">
+                  <button class="img-zoom-btn" type="button" data-src="images/exhibit_05_zhengde_bowl.png" data-caption="展品五：明正德〈青花嬰戲紋碗〉｜北京故宮博物院" aria-label="放大檢視明正德〈青花嬰戲紋碗〉">
+                    <img src="images/exhibit_05_zhengde_bowl.png" alt="明正德〈青花嬰戲紋碗〉" loading="lazy">
+                  </button>
+                  <div class="loupe-lens" aria-hidden="true"></div>
+                </div>
+                <div class="media-hint">移動游標可局部放大細看 · 點擊開啟全螢幕檢視</div>
+                <figcaption>
+                  <span>展品五｜北京故宮博物院藏</span>
+                  <a href="https://www.dpm.org.cn/collection/ceramic/226883.html" target="_blank" rel="noopener noreferrer">故宮官方藏品頁 ↗</a>
+                </figcaption>
+              </figure>
+            </div>
+            <div class="exhibit-content">
+              <div class="exhibit-kicker">
+                <span class="exhibit-num">展品五</span>
+                <span class="era-badge badge-ming">明正德（1506–1521）</span>
+              </div>
+              <h3 class="exhibit-title">明正德〈青花嬰戲紋碗〉</h3>
+
+              <dl class="meta-grid">
+                <div><dt>窯口</dt><dd>景德鎮御窯</dd></div>
+                <div><dt>工藝媒材</dt><dd>釉下青花瓷</dd></div>
+                <div><dt>尺寸</dt><dd>高 13 厘米、口徑 22.1 厘米、足徑 7.5 厘米</dd></div>
+                <div><dt>收藏機構</dt><dd>北京故宮博物院</dd></div>
+                <div><dt>文物編號</dt><dd>故00145698</dd></div>
+              </dl>
+
+              <div class="text-block basic-info-block">
+                <h4>作品基本信息</h4>
+                <p>這件〈青花嬰戲紋碗〉燒造於明代正德年間（1506–1521）的景德鎮御窯，高 13 厘米、口徑 22.1 厘米、足徑 7.5 厘米。器物敞口、瘦底、圈足，採用釉下青花工藝燒製，足內無釉亦無款識，現藏於北京故宮博物院（文物號：故00145698）。</p>
+              </div>
+
+              <div class="text-block desc-block">
+                <h4>展品介紹</h4>
+                <p>在「嬰戲」單元中，這件明正德〈青花嬰戲紋碗〉展現了明代中後期御窯人物紋飾的清雅面貌。此碗體量較大，敞口與深弧腹壁為工匠提供了寬闊的環形畫幅，讓人物與園林景致得以從容展開，整體予人明快溫潤的視覺印象。</p>
+<p>碗身外壁以青花通景繪製了二十名姿態各異的孩童，三五成群地在庭園中玩耍嬉戲；其間巧妙穿插山石、松竹、垂柳與曲折欄廊，既劃分了畫面節奏，又令構圖疏密有致、層次分明。口沿內側繪青花雙線，外側飾以勾雲紋，圈足外牆則繞以一周寓意吉利綿長的回紋，上下邊飾相互呼應，穩妥地框定出中段的主題畫面。工藝上，正德御窯棄用明初進口的濃豔蘇麻離青，改採江西樂平所產的國產「陂塘青」（又稱「平等青」）作畫<sup><a class="fn-ref" href="#fn-3" title="查看註腳 3">[3]</a></sup>。這種鈷料在高溫透明釉下呈現出柔和、淡雅而透澈的藍色，不見濃重的黑褐斑點，配上瑩潤白釉，令畫面倍顯清朗舒雅。</p>
+<p>從時代脈絡來看，嬰戲圖早見於唐宋民窯，至明代被官窯吸納並擴大為熱鬧的群童庭園場景。正德朝處於明代青花承先啟後的轉折期，此碗人物筆意兼具宣德、成化的渾厚與纖細工麗，以淡雅藍白寄託子孫昌盛、江山綿延的宮廷祈願。</p>
+              </div>
+            </div>
+          </article>
+        
+          <article class="exhibit-card" id="exhibit6">
+            <div class="exhibit-media">
+              <figure class="exhibit-figure">
+                <div class="loupe-wrap">
+                  <button class="img-zoom-btn" type="button" data-src="images/exhibit_06_qianlong_jar.png" data-caption="展品六：清乾隆〈乾隆款粉彩嬰戲圖壯罐〉｜北京故宮博物院" aria-label="放大檢視清乾隆〈乾隆款粉彩嬰戲圖壯罐〉">
+                    <img src="images/exhibit_06_qianlong_jar.png" alt="清乾隆〈乾隆款粉彩嬰戲圖壯罐〉" loading="lazy">
+                  </button>
+                  <div class="loupe-lens" aria-hidden="true"></div>
+                </div>
+                <div class="media-hint">移動游標可局部放大細看 · 點擊開啟全螢幕檢視</div>
+                <figcaption>
+                  <span>展品六｜北京故宮博物院藏</span>
+                  <a href="https://www.dpm.org.cn/collection/ceramic/227279.html" target="_blank" rel="noopener noreferrer">故宮官方藏品頁 ↗</a>
+                </figcaption>
+              </figure>
+            </div>
+            <div class="exhibit-content">
+              <div class="exhibit-kicker">
+                <span class="exhibit-num">展品六</span>
+                <span class="era-badge badge-qing">清乾隆（1736–1795）</span>
+              </div>
+              <h3 class="exhibit-title">清乾隆〈乾隆款粉彩嬰戲圖壯罐〉</h3>
+
+              <dl class="meta-grid">
+                <div><dt>窯口</dt><dd>景德鎮御窯</dd></div>
+                <div><dt>工藝媒材</dt><dd>釉上粉彩、紫地軋道及松石綠釉瓷</dd></div>
+                <div><dt>尺寸</dt><dd>高 14.9 厘米、口徑 5.8 厘米、足徑 5.5 厘米</dd></div>
+                <div><dt>收藏機構</dt><dd>北京故宮博物院</dd></div>
+                <div><dt>文物編號</dt><dd>故00152523</dd></div>
+              </dl>
+
+              <div class="text-block basic-info-block">
+                <h4>作品基本信息</h4>
+                <p>這件〈乾隆款粉彩嬰戲圖壯罐〉出產於清代乾隆年間（1736–1795）的景德鎮御窯，高 14.9 厘米、口徑 5.8 厘米、足徑 5.5 厘米。罐呈直口、短頸、筒形腹、圈足，附圓珠鈕拱形蓋；外壁施釉上粉彩與紫地軋道工藝，內壁及外底施松石綠釉，外底署紅彩篆書「大清乾隆年製」六字三行款，現藏於北京故宮博物院（文物號：故00152523）。</p>
+              </div>
+
+              <div class="text-block desc-block">
+                <h4>展品介紹</h4>
+                <p>這件清乾隆〈乾隆款粉彩嬰戲圖壯罐〉雖然器型小巧緊湊，視覺效果卻截然不同。比起明正德青花碗那種淡雅清逸的庭園閒趣，此罐以色彩繽紛、熱鬧非凡的「嬰戲社火圖」為主題，直觀呈現出盛清宮廷追求繁縟華麗的審美。</p>
+<p>在工藝技法上，工匠將多種清代成熟的釉上彩繪與低溫色釉匯聚一器。腹部主題採用於琺瑯彩基礎上發展而成的「粉彩」工藝，先以不透明的「玻璃白」打底，再渲染各色粉潤彩料，使孩童衣飾與園林草木呈現出柔和而富有明暗變化的立體層次。罐身上下邊飾則運用乾隆朝盛行的「紫地軋道粉彩」技法，在紫色色地上以尖狀工具細密劃出蔓草暗紋，再加繪仰覆如意雲頭紋，營造出「錦上添花」的華貴質感<sup><a class="fn-ref" href="#fn-5" title="查看註腳 5">[5]</a></sup>；內壁與外底所施的松石綠釉，更添鮮明色彩對比。筒形直腹的造型令畫面宛如一幅展開的環形長卷，孩童在園景中有的舉燈、騎馬，有的敲鼓、打鑔、吹號，有的舉獅戲球、燃放爆竹，處處洋溢節慶歡騰的氣氛。</p>
+<p>如果將兩件展品並置觀看，可以清晰察覺「嬰戲紋」的演變軌跡：它從明代青花舒朗清雅的日常童趣，發展至清乾隆時期高度程式化、色彩濃豔的社火盛景，既展現景德鎮御窯登峰造極的複合製瓷技術，也集中體現了盛世宮廷對子孫滿堂與喜慶太平的祝願。</p>
+              </div>
+            </div>
+          </article>
+        
+          </div>
+          
+      <div class="compare-strip" aria-label="嬰戲明清對照">
+        <div class="compare-header">
+          <span class="compare-kicker">明清並置對照</span>
+          <h4>從明正德到清乾隆：嬰戲紋的視覺流變</h4>
+        </div>
+        <div class="compare-grid">
+          <div class="compare-item">
+            <img src="images/exhibit_05_zhengde_bowl.png" alt="明正德〈青花嬰戲紋碗〉" loading="lazy">
+            <div class="compare-caption"><strong>明正德〈青花嬰戲紋碗〉</strong><span>釉下青花瓷</span></div>
+          </div>
+          <div class="compare-arrow" aria-hidden="true">→</div>
+          <div class="compare-item">
+            <img src="images/exhibit_06_qianlong_jar.png" alt="清乾隆〈乾隆款粉彩嬰戲圖壯罐〉" loading="lazy">
+            <div class="compare-caption"><strong>清乾隆〈乾隆款粉彩嬰戲圖壯罐〉</strong><span>釉上粉彩、紫地軋道及松石綠釉瓷</span></div>
+          </div>
+        </div>
+      </div>
+    
+        </div>
+      </section>
+    
+      <section class="unit-section" id="unit4">
+        <div class="container">
+          <header class="unit-header">
+            <div class="unit-label">單元四 · Flowers and Plants</div>
+            <h2 class="unit-title">花草</h2>
+            <p class="unit-intro">花草紋是明清瓷器上最富自然生機的題材。不同於纏枝紋的規律循環，工匠亦常以「折枝」與「過枝」捕捉枝葉花果的真實姿態。本單元選取明永樂與清雍正兩件景德鎮御窯瓷器，透過釉下青花與釉上粉彩的對比，呈現花草紋從疏朗寫意到細膩工麗的演變。</p>
+          </header>
+          <div class="exhibits-list">
+            
+          <article class="exhibit-card" id="exhibit7">
+            <div class="exhibit-media">
+              <figure class="exhibit-figure">
+                <div class="loupe-wrap">
+                  <button class="img-zoom-btn" type="button" data-src="images/exhibit_07_yongle_meiping.jpg" data-caption="展品七：明永樂〈青花折枝花果紋梅瓶〉｜北京故宮博物院" aria-label="放大檢視明永樂〈青花折枝花果紋梅瓶〉">
+                    <img src="images/exhibit_07_yongle_meiping.jpg" alt="明永樂〈青花折枝花果紋梅瓶〉" loading="lazy">
+                  </button>
+                  <div class="loupe-lens" aria-hidden="true"></div>
+                </div>
+                <div class="media-hint">移動游標可局部放大細看 · 點擊開啟全螢幕檢視</div>
+                <figcaption>
+                  <span>展品七｜北京故宮博物院藏</span>
+                  <a href="https://www.dpm.org.cn/collection/ceramic/226792.html" target="_blank" rel="noopener noreferrer">故宮官方藏品頁 ↗</a>
+                </figcaption>
+              </figure>
+            </div>
+            <div class="exhibit-content">
+              <div class="exhibit-kicker">
+                <span class="exhibit-num">展品七</span>
+                <span class="era-badge badge-ming">明永樂（1403–1424）</span>
+              </div>
+              <h3 class="exhibit-title">明永樂〈青花折枝花果紋梅瓶〉</h3>
+
+              <dl class="meta-grid">
+                <div><dt>窯口</dt><dd>景德鎮御窯</dd></div>
+                <div><dt>工藝媒材</dt><dd>釉下青花瓷</dd></div>
+                <div><dt>尺寸</dt><dd>高 28.5 厘米、口徑 4.8 厘米、足徑 11.3 厘米</dd></div>
+                <div><dt>收藏機構</dt><dd>北京故宮博物院</dd></div>
+                <div><dt>文物編號</dt><dd>新00081161</dd></div>
+              </dl>
+
+              <div class="text-block basic-info-block">
+                <h4>作品基本信息</h4>
+                <p>這件〈青花折枝花果紋梅瓶〉燒造於明代永樂年間（1403–1424）的景德鎮御窯，高 28.5 厘米、口徑 4.8 厘米、足徑 11.3 厘米。梅瓶小口圓唇、短頸、豐肩、寬圈足，素底無釉且無款識，採用釉下青花工藝燒製，現藏於北京故宮博物院（文物號：新00081161）。</p>
+              </div>
+
+              <div class="text-block desc-block">
+                <h4>展品介紹</h4>
+                <p>在「花草」單元中，這件明永樂〈青花折枝花果紋梅瓶〉展現了明初御窯植物紋飾疏朗清雅的面貌。梅瓶小口短頸、豐肩斂腹，輪廓挺拔圓潤；瓶身保留了大面積溫潤潔白的釉面留白，讓散落其間的青花枝葉顯得格外醒目，宛如在立體瓷面上展開一幅清逸的水墨小品。</p>
+<p>細看紋飾布局，工匠將瓶身清晰分為三層：肩部飾變形蓮瓣紋並內填朵花，近足處環繞一周上仰蕉葉紋，上下邊飾以青花雙線收束，穩妥框定出腹部的主題空間。腹部繪有大小各三枝的「折枝花果」，涵蓋石榴、枇杷、櫻桃、葡萄與荔枝。不同於纏枝紋連綿不斷的裝飾節奏，「折枝」將單獨截取的花果枝椏錯落排布於弧面之上，枝葉伸展自然，花果飽滿生動。工藝上，永樂御窯採用進口「蘇麻離青」鈷料繪於瓷胎，再罩透明釉高溫一次燒成；因鈷料含鐵量高，青花發色濃豔青翠，筆觸積聚處自然浮現深褐色的鐵鏽斑點與柔和暈散<sup><a class="fn-ref" href="#fn-1" title="查看註腳 1">[1]</a></sup>，為平面花果添上水墨濃淡般的層次感。</p>
+<p>從器用與文化寓意來看，梅瓶原具盛酒功能，至明代更成為宮廷重要的陳設禮器。折枝花果象徵多子多福與四季豐饒，這件作品以簡潔留白襯托自然生機，呈現出明初御窯克制而高雅的花草審美。</p>
+              </div>
+            </div>
+          </article>
+        
+          <article class="exhibit-card" id="exhibit8">
+            <div class="exhibit-media">
+              <figure class="exhibit-figure">
+                <div class="loupe-wrap">
+                  <button class="img-zoom-btn" type="button" data-src="images/exhibit_08_yongzheng_dish.jpg" data-caption="展品八：清雍正〈粉彩過枝桃樹紋盤〉｜北京故宮博物院" aria-label="放大檢視清雍正〈粉彩過枝桃樹紋盤〉">
+                    <img src="images/exhibit_08_yongzheng_dish.jpg" alt="清雍正〈粉彩過枝桃樹紋盤〉" loading="lazy">
+                  </button>
+                  <div class="loupe-lens" aria-hidden="true"></div>
+                </div>
+                <div class="media-hint">移動游標可局部放大細看 · 點擊開啟全螢幕檢視</div>
+                <figcaption>
+                  <span>展品八｜北京故宮博物院藏</span>
+                  <a href="https://www.dpm.org.cn/collection/ceramic/227264.html" target="_blank" rel="noopener noreferrer">故宮官方藏品頁 ↗</a>
+                </figcaption>
+              </figure>
+            </div>
+            <div class="exhibit-content">
+              <div class="exhibit-kicker">
+                <span class="exhibit-num">展品八</span>
+                <span class="era-badge badge-qing">清雍正（1723–1735）</span>
+              </div>
+              <h3 class="exhibit-title">清雍正〈粉彩過枝桃樹紋盤〉</h3>
+
+              <dl class="meta-grid">
+                <div><dt>窯口</dt><dd>景德鎮御窯</dd></div>
+                <div><dt>工藝媒材</dt><dd>釉上粉彩瓷</dd></div>
+                <div><dt>尺寸</dt><dd>高 8.4 厘米、口徑 50.6 厘米、足徑 28.1 厘米</dd></div>
+                <div><dt>收藏機構</dt><dd>北京故宮博物院</dd></div>
+                <div><dt>文物編號</dt><dd>故00150245</dd></div>
+              </dl>
+
+              <div class="text-block basic-info-block">
+                <h4>作品基本信息</h4>
+                <p>這件〈粉彩過枝桃樹紋盤〉出產於清代雍正年間（1723–1735）的景德鎮御窯，高 8.4 厘米、口徑 50.6 厘米、足徑 28.1 厘米。盤呈撇口、弧壁、圈足，圈足內施白釉，外底署青花楷書「大清雍正年製」雙行六字款並外圍青花雙圈；器身採用釉上粉彩工藝燒製，現藏於北京故宮博物院（文物號：故00150245）。</p>
+              </div>
+
+              <div class="text-block desc-block">
+                <h4>展品介紹</h4>
+                <p>如果說永樂青花梅瓶展現了明代花草紋的清逸克制，這件清雍正〈粉彩過枝桃樹紋盤〉則將清代宮廷花草瓷推向細膩寫實的新高峰。此盤口徑逾五十厘米，形體碩大端莊，卻毫不顯得笨重；潔白瑩潤的盤面宛如宣紙，讓一株蒼勁蜿蜒的桃樹自盤沿斜逸而出，在寬闊留白間舒展開雅致明麗的宮廷氣息。</p>
+<p>此作最引人注目的構圖巧思在於「過枝」畫法（俗稱「過牆花」）：畫師讓桃樹自盤外壁起勢，枝幹翻越盤口延伸至盤內，使器物內外連成一體，突破傳統瓷畫受器型邊界切割的限制<sup><a class="fn-ref" href="#fn-6" title="查看註腳 6">[6]</a></sup>。盤內外共繪九枚飽滿仙桃（盤內六枚、盤外三枚），枝間綴滿粉白桃花與嫩綠細葉，右側留白處則有紅蝙蝠飛舞，巧妙平衡左側樹勢。工藝上，工匠運用雍正朝臻於成熟的釉上「粉彩」技法，先以不透明的「玻璃白」打底，再渲染各色粉潤彩料，使桃實呈現由嫩綠漸變至粉紅與胭脂紅的立體光澤，葉片亦見陰陽向背之別，宛如工筆花鳥畫般生動。</p>
+<p>在文化意涵上，仙桃寓意長壽，紅蝙蝠諧音「洪福」，合為「福壽雙全」，常見於清宮壽慶。將兩件展品並置觀看，觀眾可清晰看見明清花草紋從單色寫意的「折枝」走向設色工麗、貫通內外的「過枝」演變。</p>
+              </div>
+            </div>
+          </article>
+        
+          </div>
+          
+      <div class="compare-strip" aria-label="花草明清對照">
+        <div class="compare-header">
+          <span class="compare-kicker">明清並置對照</span>
+          <h4>從明永樂到清雍正：花草紋的視覺流變</h4>
+        </div>
+        <div class="compare-grid">
+          <div class="compare-item">
+            <img src="images/exhibit_07_yongle_meiping.jpg" alt="明永樂〈青花折枝花果紋梅瓶〉" loading="lazy">
+            <div class="compare-caption"><strong>明永樂〈青花折枝花果紋梅瓶〉</strong><span>釉下青花瓷</span></div>
+          </div>
+          <div class="compare-arrow" aria-hidden="true">→</div>
+          <div class="compare-item">
+            <img src="images/exhibit_08_yongzheng_dish.jpg" alt="清雍正〈粉彩過枝桃樹紋盤〉" loading="lazy">
+            <div class="compare-caption"><strong>清雍正〈粉彩過枝桃樹紋盤〉</strong><span>釉上粉彩瓷</span></div>
+          </div>
+        </div>
+      </div>
+    
+        </div>
+      </section>
+    
+
+    <section class="editorial-section" id="conclusion">
+      <div class="container">
+        <div class="editorial-box">
+          <div class="section-kicker">Conclusion</div>
+          <h2>結語</h2>
+          <p>回望本次展覽的四個單元與八件明清景德鎮御窯瓷器，無論是綿延流暢的纏枝、騰躍波濤的異獸、熱鬧天真的嬰戲，抑或生機盎然的花草，都共同勾勒出一條清晰的工藝與美學脈絡。明代御窯多半靠白釉與青花線條撐起氣韻，留白空間比較開闊；到了清代，隨著琺瑯彩、粉彩與青花加彩陸續成熟，瓷器紋飾逐漸轉向色彩繽紛、細膩寫實乃至繁縟華貴的宮廷氣象。</p>
+<p>然而，在風格遞變的背後，不變的是工匠對器型弧度的精準掌握，以及對「生生不息」、「四海昇平」、「多子多福」與「福壽雙全」等文化祈願的持續詮釋。再回頭看這批器物時，除了佩服窯場工匠功力，也能體會傳統紋飾如何把時代審美放進日常裡。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="editorial-section" id="footnotes">
+      <div class="container">
+        <div class="editorial-box">
+          <div class="section-kicker">Notes &amp; References</div>
+          <h2>註腳</h2>
+          <ol class="fn-list">
+            <li id="fn-1">明初永樂、宣德御窯多採用進口「蘇麻離青」（又稱「蘇泥勃青」）鈷料，含鐵量較高、含錳量較低，燒成後青花發色濃豔並常於筆觸積聚處形成褐色鐵結晶斑點（鐵鏽斑）。參見北京故宮博物院：〈青花折枝花果紋梅瓶〉藏品介紹頁（楊靜榮撰），以及耿寶昌：《明清瓷器鑑定》（北京：紫禁城出版社，1993年）。</li>
+<li id="fn-2">康熙朝畫琺瑯瓷多由景德鎮御窯燒製素胎或單色釉胎，再運至北京清宮造辦處以琺瑯彩料繪飾並經低溫二次烘燒而成。參見北京故宮博物院：〈藍地琺瑯彩纏枝牡丹紋碗〉藏品介紹頁，以及中國硅酸鹽學會編：《中國陶瓷史》（北京：文物出版社，1982年）。</li>
+<li id="fn-3">明成化及正德御窯多採用江西樂平所產國產「平等青」（又稱「陂塘青」）鈷料，發色柔和淡雅、青亮透澈，無蘇麻離青之濃重鐵鏽斑。參見北京故宮博物院：〈青花嬰戲紋碗〉藏品介紹頁，以及耿寶昌：《明清瓷器鑑定》（北京：紫禁城出版社，1993年）。</li>
+<li id="fn-4">青花與釉上礬紅彩結合的海水異獸（海獸）紋樣肇始於明代宣德、成化官窯，清代景德鎮御窯歷朝屢加摹仿並加以程式化，至道光朝仍見成套燒造。參見耿寶昌：《明清瓷器鑑定》（北京：紫禁城出版社，1993年），以及北京故宮博物院數字文物庫〈道光款青花礬紅彩海水異獸紋碗〉（故00161743-1/108）。</li>
+<li id="fn-5">粉彩工藝先以含砷不透明白料「玻璃白」打底再加彩渲染，以表現明暗立體感；「軋道」又稱「錦上添花」，係以尖狀工具在色地上細密劃出蔓草暗紋。參見北京故宮博物院：〈乾隆款粉彩嬰戲圖壯罐〉藏品介紹頁，以及中國硅酸鹽學會編：《中國陶瓷史》（北京：文物出版社，1982年）。</li>
+<li id="fn-6">「過枝花」又稱「過牆花」，指紋飾自器物外壁越過口沿延伸至內壁。清末寂園叟《陶雅》云：「過枝云者，自此面以達於彼面。枝幹相連，花葉相屬之謂，皆雍正官窯也。」轉引自北京故宮博物院：〈粉彩過枝桃樹紋盤〉藏品介紹頁（鄭宏撰）。</li>
+          </ol>
+
+          <h2 style="margin-top: 44px;">參考文獻與圖片來源</h2>
+          <h3>一、研究文獻</h3>
+          <ol class="ref-list">
+            <li>中國硅酸鹽學會編：《中國陶瓷史》，北京：文物出版社，1982年。</li>
+<li>耿寶昌：《明清瓷器鑑定》，北京：紫禁城出版社，1993年。</li>
+          </ol>
+          <h3>二、博物館官方藏品資料與圖片來源</h3>
+          <ol class="ref-list">
+            <li>北京故宮博物院：〈青花壓手杯（花心）〉，藏品介紹頁，檢索自：<a href="https://www.dpm.org.cn/collection/ceramic/226717.html" target="_blank" rel="noopener noreferrer">https://www.dpm.org.cn/collection/ceramic/226717.html</a></li>
+<li>北京故宮博物院：〈青花纏枝蓮紋壓手杯〉，藏品介紹頁，檢索自：<a href="https://www.dpm.org.cn/collection/ceramic/227624.html" target="_blank" rel="noopener noreferrer">https://www.dpm.org.cn/collection/ceramic/227624.html</a></li>
+<li>北京故宮博物院：〈藍地琺瑯彩纏枝牡丹紋碗〉，藏品介紹頁，檢索自：<a href="https://www.dpm.org.cn/collection/ceramic/226816.html" target="_blank" rel="noopener noreferrer">https://www.dpm.org.cn/collection/ceramic/226816.html</a></li>
+<li>北京故宮博物院：〈青花海水異獸紋高足碗〉（故00144198），故宮博物院數字文物庫，檢索自：<a href="https://digicol.dpm.org.cn/cultural/detail?id=459b1b5ad2544322a4e0f9eef25b7efe" target="_blank" rel="noopener noreferrer">https://digicol.dpm.org.cn/cultural/detail?id=459b1b5ad2544322a4e0f9eef25b7efe</a></li>
+<li>北京故宮博物院：〈道光款青花礬紅彩海水異獸紋碗〉（故00161743-1/108），故宮博物院數字文物庫，檢索自：<a href="https://digicol.dpm.org.cn/cultural/detail?id=1f69a0aad25645c687125a1cb1aa83ee" target="_blank" rel="noopener noreferrer">https://digicol.dpm.org.cn/cultural/detail?id=1f69a0aad25645c687125a1cb1aa83ee</a></li>
+<li>北京故宮博物院：〈青花嬰戲紋碗〉（故00145698），藏品介紹頁，檢索自：<a href="https://www.dpm.org.cn/collection/ceramic/226883.html" target="_blank" rel="noopener noreferrer">https://www.dpm.org.cn/collection/ceramic/226883.html</a></li>
+<li>北京故宮博物院：〈乾隆款粉彩嬰戲圖壯罐〉（故00152523），藏品介紹頁，檢索自：<a href="https://www.dpm.org.cn/collection/ceramic/227279.html" target="_blank" rel="noopener noreferrer">https://www.dpm.org.cn/collection/ceramic/227279.html</a></li>
+<li>北京故宮博物院：〈青花折枝花果紋梅瓶〉（新00081161），藏品介紹頁，檢索自：<a href="https://www.dpm.org.cn/collection/ceramic/226792.html" target="_blank" rel="noopener noreferrer">https://www.dpm.org.cn/collection/ceramic/226792.html</a></li>
+<li>北京故宮博物院：〈粉彩過枝桃樹紋盤〉（故00150245），藏品介紹頁，檢索自：<a href="https://www.dpm.org.cn/collection/ceramic/227264.html" target="_blank" rel="noopener noreferrer">https://www.dpm.org.cn/collection/ceramic/227264.html</a></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="editorial-section" id="team">
+      <div class="container">
+        <div class="editorial-box" style="max-width: 960px;">
+          <div class="section-kicker">Curatorial Team</div>
+          <h2>策展團隊與分工</h2>
+          <p style="font-family: var(--sans); font-size: 15px; color: var(--ink-muted);">本展覽由 HUMA 1660 Introduction to Chinese Art (Fall 2026) 第 23 組 共同策劃與撰寫。</p>
+          <div class="team-grid">
+            <div class="team-card"><div class="team-name">成梓唯</div><div class="team-role">單元一撰寫、資料整理、修潤文筆、全文校對與品質把關</div></div>
+<div class="team-card"><div class="team-name">奚儷娮</div><div class="team-role">單元二撰寫、資料整理</div></div>
+<div class="team-card"><div class="team-name">湛皓然</div><div class="team-role">單元三撰寫、資料整理</div></div>
+<div class="team-card"><div class="team-name">李昊軒</div><div class="team-role">單元四撰寫、網頁製作</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      青藍與彩繪之間：明清御窯瓷器的紋飾與美學流變｜策展團隊：成梓唯 · 奚儷娮 · 湛皓然 · 李昊軒｜所有展品圖像均源自北京故宮博物院官方藏品資料庫
+    </div>
+  </footer>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="展品放大預覽">
+    <button class="lightbox-close" id="lightboxClose" type="button">關閉 ✕</button>
+    <div class="lightbox-inner">
+      <img id="lightboxImg" src="" alt="">
+      <div class="lightbox-caption" id="lightboxCaption"></div>
+    </div>
+  </div>
+
+  <script>
+    // Reading progress bar
+    const progressBar = document.getElementById('progressBar');
+    window.addEventListener('scroll', () => {
+      const docH = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docH > 0 ? Math.min(100, (window.scrollY / docH) * 100) : 0;
+      progressBar.style.width = pct + '%';
+    }, { passive: true });
+
+    // Lightbox
+    const lb = document.getElementById('lightbox');
+    const lbImg = document.getElementById('lightboxImg');
+    const lbCap = document.getElementById('lightboxCaption');
+    const lbClose = document.getElementById('lightboxClose');
+
+    document.querySelectorAll('.img-zoom-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        lbImg.src = btn.dataset.src;
+        lbImg.alt = btn.dataset.caption;
+        lbCap.textContent = btn.dataset.caption;
+        lb.classList.add('open');
+      });
+    });
+
+    function closeLb() {
+      lb.classList.remove('open');
+      lbImg.src = '';
+    }
+    lbClose.addEventListener('click', closeLb);
+    lb.addEventListener('click', (e) => { if (e.target === lb) closeLb(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLb(); });
+
+    // Hover-to-Magnify Loupe (desktop pointer devices)
+    if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      const ZOOM = 2.4;
+      document.querySelectorAll('.loupe-wrap').forEach(wrap => {
+        const img = wrap.querySelector('img');
+        const lens = wrap.querySelector('.loupe-lens');
+        if (!img || !lens) return;
+
+        wrap.addEventListener('mousemove', (e) => {
+          const imgRect = img.getBoundingClientRect();
+          const wrapRect = wrap.getBoundingClientRect();
+          if (e.clientX < imgRect.left || e.clientX > imgRect.right || e.clientY < imgRect.top || e.clientY > imgRect.bottom) {
+            lens.style.display = 'none';
+            return;
+          }
+          const x = e.clientX - imgRect.left;
+          const y = e.clientY - imgRect.top;
+          const lw = 150, lh = 150;
+          lens.style.display = 'block';
+          lens.style.left = (e.clientX - wrapRect.left - lw / 2) + 'px';
+          lens.style.top = (e.clientY - wrapRect.top - lh / 2) + 'px';
+          lens.style.backgroundImage = `url("${img.src}")`;
+          lens.style.backgroundSize = `${imgRect.width * ZOOM}px ${imgRect.height * ZOOM}px`;
+          lens.style.backgroundPosition = `${-(x * ZOOM - lw / 2)}px ${-(y * ZOOM - lh / 2)}px`;
+        });
+
+        wrap.addEventListener('mouseleave', () => {
+          lens.style.display = 'none';
+        });
+      });
+    }
+  </script>
+</body>
+</html>
